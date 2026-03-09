@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KrishiSahay – AI Agricultural Assistant</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <span class="logo-icon">🌾</span>
+        <div>
+          <h1 class="logo-title">KrishiSahay</h1>
+          <span class="logo-subtitle">Generative AI Agricultural Assistant</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <select id="languageSelect" class="lang-select">
+          <option value="en">🇬🇧 English</option>
+          <option value="hi">🇮🇳 हिंदी</option>
+          <option value="te">తెలుగు</option>
+          <option value="ta">தமிழ்</option>
+          <option value="kn">ಕನ್ನಡ</option>
+          <option value="mr">मराठी</option>
+          <option value="gu">ગુજરાતી</option>
+          <option value="pa">ਪੰਜਾਬੀ</option>
+          <option value="bn">বাংলা</option>
+        </select>
+        <span class="status-badge" id="statusBadge">🟢 Online</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-inner">
+      <h2 class="hero-title">नमस्ते किसान! Welcome Farmer 🙏</h2>
+      <p class="hero-sub">Ask any question about crops, pests, fertilizers, or government schemes</p>
+    </div>
+  </section>
+
+  <!-- Main -->
+  <main class="main-container">
+    <!-- Query Panel -->
+    <div class="card query-card">
+      <h3 class="card-title">🔍 Ask Your Question</h3>
+      <div class="form-group">
+        <textarea
+          id="queryInput"
+          class="query-textarea"
+          placeholder="Type your question here... e.g., 'How to control pests in rice?' or 'PM-KISAN scheme details' or type in Hindi/Telugu..."
+          rows="4"
+        ></textarea>
+      </div>
+      <div class="form-row">
+        <div class="form-col">
+          <label class="form-label">📍 Your Location (optional)</label>
+          <input type="text" id="locationInput" class="form-input" placeholder="e.g., Warangal, Telangana" />
+        </div>
+        <div class="form-col">
+          <label class="form-label">🌱 Crop Type (optional)</label>
+          <input type="text" id="cropInput" class="form-input" placeholder="e.g., Rice, Wheat, Cotton" />
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="askBtn" class="btn-primary" onclick="askQuestion()">
+          <span id="btnText">🚀 Get Answer</span>
+          <span id="btnLoader" class="btn-loader" style="display:none">⏳ Processing...</span>
+        </button>
+        <button class="btn-secondary" onclick="clearForm()">🗑️ Clear</button>
+        <button class="btn-voice" onclick="startVoice()" title="Voice Input">🎙️</button>
+      </div>
+    </div>
+
+    <!-- Quick Categories -->
+    <div class="card">
+      <h3 class="card-title">⚡ Quick Categories</h3>
+      <div class="category-grid">
+        <button class="cat-btn" onclick="quickQuery('How to manage pest attacks in crops?')">🐛 Pest Control</button>
+        <button class="cat-btn" onclick="quickQuery('Best fertilizer schedule for crops?')">🧪 Fertilizers</button>
+        <button class="cat-btn" onclick="quickQuery('Government schemes and subsidies for farmers 2024')">🏛️ Govt Schemes</button>
+        <button class="cat-btn" onclick="quickQuery('Irrigation methods and water management')">💧 Irrigation</button>
+        <button class="cat-btn" onclick="quickQuery('How to improve soil health and fertility?')">🪴 Soil Health</button>
+        <button class="cat-btn" onclick="quickQuery('Crop sowing time and season advice')">📅 Crop Season</button>
+        <button class="cat-btn" onclick="quickQuery('Market prices and selling crops')">💰 Market Price</button>
+        <button class="cat-btn" onclick="quickQuery('Best seed varieties for high yield')">🌾 Seeds</button>
+      </div>
+    </div>
+
+    <!-- Answer Panel -->
+    <div class="card answer-card" id="answerCard" style="display:none">
+      <div class="answer-header">
+        <h3 class="card-title">💡 KrishiSahay Answer</h3>
+        <div class="confidence-badge" id="confidenceBadge">Confidence: —</div>
+      </div>
+      <div id="answerContent" class="answer-content"></div>
+      <div id="sourcesSection" class="sources-section">
+        <h4 class="sources-title">📚 Sources</h4>
+        <div id="sourcesList" class="sources-list"></div>
+      </div>
+      <div id="relatedSection" class="related-section">
+        <h4 class="related-title">🔗 Related Questions</h4>
+        <div id="relatedList" class="related-list"></div>
+      </div>
+    </div>
+
+    <!-- Stats Card -->
+    <div class="card stats-card">
+      <h3 class="card-title">📊 System Info</h3>
+      <div class="stats-grid">
+        <div class="stat-item">
+          <span class="stat-icon">🗂️</span>
+          <span class="stat-value">16+</span>
+          <span class="stat-label">Knowledge Docs</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🌐</span>
+          <span class="stat-value">9</span>
+          <span class="stat-label">Languages</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">⚡</span>
+          <span class="stat-value">FAISS</span>
+          <span class="stat-label">Vector Search</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-icon">🤖</span>
+          <span class="stat-value">IBM AI</span>
+          <span class="stat-label">GenAI Engine</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>🌾 KrishiSahay — AI-Powered Agricultural Assistant | Built with FastAPI + FAISS + IBM watsonx.ai</p>
+    <p>Helpline: <strong>1800-180-1551</strong> (Kisan Call Centre – Free)</p>
+  </footer>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

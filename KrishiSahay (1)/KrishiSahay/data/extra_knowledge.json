@@ -1,0 +1,23 @@
+[
+  {
+    "id": "ext_001",
+    "title": "Drip Irrigation Setup Guide",
+    "category": "Irrigation",
+    "source": "TNAU Extension",
+    "content": "Drip irrigation delivers water directly to the root zone, saving 40-50% water compared to flood irrigation. System components: main line, sub-main line, laterals (drip tubes), emitters (drippers). Emitter flow rate: 2-4 LPH for vegetables, 4-8 LPH for trees. Install filters (disc/screen) to prevent clogging. Flush the system every 15 days. Under PMKSY, get 55% subsidy for small/marginal farmers. Payback period: 3-4 years. Combine with fertigation for best results."
+  },
+  {
+    "id": "ext_002",
+    "title": "Organic Pest Control Methods",
+    "category": "Pest Control",
+    "source": "ICAR Organic Farming",
+    "content": "Neem-based solutions are effective organic pesticides. Neem oil 5ml/litre + 1ml soap solution controls most sucking pests. Neem cake @ 250 kg/ha as soil application controls soil pests and nematodes. Garlic-chilli extract: blend 100g garlic + 50g chilli + 1L water, filter, dilute 10x, spray for pest repellence. Tobacco decoction: boil 1kg tobacco leaves in 10L water, cool, filter, dilute 20x for aphids. Sticky yellow traps control whiteflies and leafminers. These methods are safe for beneficial insects and approved for organic certification."
+  },
+  {
+    "id": "ext_003",
+    "title": "Post-Harvest Management",
+    "category": "Crop Management",
+    "source": "NHB Post-Harvest",
+    "content": "Proper post-harvest handling prevents 20-30% crop losses. For grains: dry to 12-14% moisture before storage. Use hermetic storage bags (PICS bags) for zero pesticide storage. For vegetables: pre-cool within 2 hours of harvest to extend shelf life. Cold storage at 4-8°C for most vegetables. Waxing of fruits reduces moisture loss. Grade produce by size/color for better market price. Kisan Rail provides subsidized transport for perishables. e-NAM platform helps find the best market price across India."
+  }
+]
